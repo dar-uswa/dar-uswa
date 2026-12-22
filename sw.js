@@ -1,5 +1,5 @@
 /* دار أُسوة للعلوم الشرعية — قسم المبتدئات */
-var CACHE = "dar-uswa-v1";
+var CACHE = "dar-uswa-v2-20261222b";
 var SHELL = [
   "./",
   "index.html",
@@ -50,7 +50,7 @@ self.addEventListener("fetch", function (event) {
   }
 
   event.respondWith(
-    caches.match(request, { ignoreSearch: true }).then(function (cached) {
+    caches.match(request).then(function (cached) {
       var network = fetch(request).then(function (response) {
         if (response && response.ok) {
           var copy = response.clone();
