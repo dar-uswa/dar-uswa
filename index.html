@@ -334,6 +334,14 @@
     font-size:1.08rem;font-weight:800;box-shadow:0 10px 28px rgba(212,175,95,.35)}
   .full-text-btn svg{width:24px;height:24px;flex:none}
   .full-text-note{margin:8px 0 0;color:var(--muted);font-size:.95rem}
+  .book-pdf-row{margin:18px 0 4px;text-align:center}
+  .book-pdf-link{display:inline-flex;flex-direction:column;align-items:center;gap:10px;text-decoration:none}
+  .book-pdf-link img{width:150px;max-width:55vw;height:auto;border-radius:10px;border:2px solid var(--gold-bright);
+    box-shadow:0 10px 28px rgba(212,175,95,.35)}
+  .book-pdf-link span{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:10px 22px;
+    border-radius:14px;border:2px solid var(--gold-bright);
+    background:linear-gradient(180deg,var(--gold-bright),var(--gold));color:var(--on-gold);
+    font-size:1.02rem;font-weight:800}
   .install-row{margin-top:18px;display:flex;flex-direction:column;align-items:center;gap:10px}
   .install-row[hidden]{display:none}
   .install-btn{display:inline-flex;align-items:center;gap:10px;min-height:56px;padding:12px 30px;
@@ -2592,6 +2600,18 @@
     for(var i=0;i<n;i++) out+=ICONS.star.replace("<svg",'<svg'+(i===mid?' class="mid"':""));
     return out;
   }
+  var BOOK_PDF={
+    madkhal:{pdf:"assets/books/madkhal.pdf",cover:"assets/books/madkhal-cover.jpg"},
+    tazim:{pdf:"assets/books/tazeem.pdf",cover:"assets/books/tazeem-cover.jpg"},
+    qawaid:{pdf:"assets/books/qawaid.pdf",cover:"assets/books/qawaid-cover.jpg"}
+  };
+  function bookPdfHTML(b){
+    var bp=BOOK_PDF[b.id]; if(!bp) return "";
+    return '<div class="book-pdf-row"><a class="book-pdf-link" href="'+bp.pdf+'" target="_blank" rel="noopener"'
+      +' aria-label="فتح ملف كتاب '+esc(b.title)+' PDF">'
+      +'<img src="'+bp.cover+'" alt="غلاف كتاب '+esc(b.title)+'" loading="lazy" />'
+      +'<span>اضغطي صورة الكتاب لفتح ملف الكتاب PDF</span></a></div>';
+  }
   function coverHTML(b){
     return '<div class="cover '+b.cover+'" aria-hidden="true">'
       +'<div class="ctop">'+esc(b.order)+'</div><div class="orn">✦</div>'
@@ -2886,7 +2906,7 @@
           +'<button type="button" class="list-btn" data-scroll-list="1">قائمة '+esc(b.units)+"</button></div>"
           +'<p class="kicker">'+esc(b.unit)+" "+arNum(li+1)+" من "+arNum(b.lessons.length)+" · "+arNum(l[3])+" دقيقة</p>"
           +'<h4 class="lesson-title rule-title">'+esc(l[0])+"</h4>"
-          +audio
+          +audio+bookPdfHTML(b)
           +'<div class="rule-box"><h5>عنوان القاعدة</h5>'
           +'<div class="rule-statement"><p class="stmt">'+esc(l[0])+"</p>"
           +(extra.verse?'<p class="bayt">'+esc(extra.verse)+"</p>":"")+"</div></div>"
@@ -2913,7 +2933,7 @@
         +(extra.verse?'<p class="verse">'+esc(extra.verse)+"</p>":"")
         +(extra.hadith?'<p class="hadith-text">قال رسول الله ﷺ: «'+esc(extra.hadith)+'»</p>':"")
         +l[2].map(function(pt){ return '<p class="para">'+esc(pt)+"</p>"; }).join("")
-        +fields+applied+foot+"</article>";
+        +bookPdfHTML(b)+fields+applied+foot+"</article>";
       }
     } else if(currentTab==="review"){
       var shown=Math.min(cardsShown,b.cards.length);
