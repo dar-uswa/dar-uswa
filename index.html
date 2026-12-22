@@ -327,6 +327,13 @@
   .rule-link-btn{display:inline-flex;align-items:center;gap:8px;margin-top:12px;min-height:48px;
     padding:10px 20px;border-radius:14px;border:1.5px solid var(--gold-bright);
     background:linear-gradient(180deg,var(--gold-bright),var(--gold));color:var(--on-gold);font-weight:700}
+  .full-text-row{margin:18px 0 4px;text-align:center}
+  .full-text-btn{display:inline-flex;align-items:center;gap:10px;min-height:56px;padding:12px 28px;
+    border-radius:16px;border:2px solid var(--gold-bright);text-decoration:none;
+    background:linear-gradient(180deg,var(--gold-bright),var(--gold));color:var(--on-gold);
+    font-size:1.08rem;font-weight:800;box-shadow:0 10px 28px rgba(212,175,95,.35)}
+  .full-text-btn svg{width:24px;height:24px;flex:none}
+  .full-text-note{margin:8px 0 0;color:var(--muted);font-size:.95rem}
   .install-row{margin-top:18px;display:flex;flex-direction:column;align-items:center;gap:10px}
   .install-row[hidden]{display:none}
   .install-btn{display:inline-flex;align-items:center;gap:10px;min-height:56px;padding:12px 30px;
@@ -2442,14 +2449,14 @@
     id:"jami", order:"الكتاب الرابع", title:"جامع العلوم والحكم",
     author:"عبد الرحمن بن أحمد بن رجب الحنبلي", theme:"الحديث وشرحه",
     level:"مبتدئ", cover:"c-navy", unit:"الحديث", units:"الأحاديث الخمسون", chapter:"بطاقة علمية لكل حديث",
-    blurb:"شرح خمسين حديثاً من جوامع الكلم. اضغطي على الحديث فتظهر خلاصته ودرجته عند ابن رجب ومسائله وأقوال الفقهاء والخلاف فيه وفوائد من الكتاب وقاعدته مربوطة بمنظومة القواعد الفقهية وأسئلته، ويُحدَّث إنجازكِ تلقائياً. والطبعة المعتمدة في هذا المسار هي نسخة الدكتور ماهر ياسين الفحل (دار ابن كثير)، وعلى صفحاتها تُثبت إحالة كل حديث حتى لا تختلط الإحالات بين الطبعات.",
+    blurb:"شرح خمسين حديثاً من جوامع الكلم. اضغطي على الحديث فتظهر خلاصته ودرجته عند ابن رجب ومسائله وأقوال الفقهاء والخلاف فيه وفوائد من الكتاب وقاعدته مربوطة بمنظومة القواعد الفقهية وأسئلته، ويُحدَّث إنجازكِ تلقائياً. وقبل البطاقة العلمية لكل حديث زر «الشرح الكامل من الكتاب» يفتح ملفًا مستقلًا فيه نص الحديث وشرح ابن رجب كاملًا لذلك الحديث وحده. والطبعة المعتمدة في هذا المسار هي نسخة الدكتور ماهر ياسين الفحل (دار ابن كثير)، وعلى صفحاتها تُثبت إحالة كل حديث حتى لا تختلط الإحالات بين الطبعات.",
     edition:{text:"«جامع العلوم والحكم في شرح خمسين حديثاً من جوامع الكلم» لابن رجب الحنبلي، تعليق وتحقيق الدكتور ماهر ياسين الفحل، دار ابن كثير، دمشق - بيروت، الطبعة الأولى ١٤٢٩هـ - ٢٠٠٨م، مجلد واحد (٩٥٠ صفحة) بترقيم متصل موافق للمطبوع؛ وصفحات الأحاديث في البطاقات من هذا الترقيم.",
       url:"https://shamela.ws/book/949",label:"بطاقة الكتاب وفهرس أحاديثه في المكتبة الشاملة",
       copyUrl:"https://t.me/mohamednadirmir/4959",copyLabel:"رابط النسخة المعتمدة"},
     lessons:HADITHS.map(function(h,i){
       var x=JAMI_EXTRA[i];
       return [h[0],"أن تفهمي معنى الحديث ومسائله وقاعدته وتعملي به",
-        [h[3]],20,{hadith:h[1],fields:[
+        [h[3]],20,{hadith:h[1],fullText:"assets/jami/hadith-"+(i+1<10?"0":"")+(i+1)+".html",fields:[
           ["رقم الحديث","الحديث "+(i+1)+" من الأحاديث الخمسين"],
           ["الجزء والصفحة","مجلد واحد بترقيم متصل — يبدأ شرح الحديث في ص "+arNum(JAMI_PAGES[i])+" من طبعة دار ابن كثير بتعليق وتحقيق د. ماهر ياسين الفحل (الأولى، ١٤٢٩هـ - ٢٠٠٨م)"],
           ["التخريج المشهور",h[2]],
@@ -2842,8 +2849,14 @@
           +explainHTML(q,solved,wrong)+"</div>";
       }
       var fields="";
+      if(extra.fullText){
+        fields='<div class="full-text-row"><a class="full-text-btn" href="'+esc(extra.fullText)+'" target="_blank" rel="noopener">'
+          +'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>'
+          +"الشرح الكامل من الكتاب</a>"
+          +'<p class="full-text-note">ملف مستقل فيه نص الحديث وشرح ابن رجب كاملًا لهذا الحديث وحده من الطبعة المعتمدة، بعلامات صفحات المطبوع.</p></div>';
+      }
       if(extra.fields){
-        fields='<div class="fields">'+extra.fields.map(function(f){
+        fields+='<div class="fields">'+extra.fields.map(function(f){
           var pending=f[1].indexOf("بانتظار")===0;
           var linkBtn="";
           if(f[2]&&QAWAID[f[2]-1]){
