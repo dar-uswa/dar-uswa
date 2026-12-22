@@ -14,9 +14,9 @@
   }catch(err){}
 </script>
 <!-- أيقونة الاختصار هي شعار الدار نفسه دون أي إضافة: لا شارة ولا حواف بيضاء -->
-<link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png?v=uswa-logo" />
-<link rel="icon" type="image/png" sizes="512x512" href="assets/icon-512.png?v=uswa-logo" />
-<link rel="shortcut icon" type="image/png" href="assets/icon-192.png?v=uswa-logo" />
+<link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png?v=20261222g" />
+<link rel="icon" type="image/png" sizes="512x512" href="assets/icon-512.png?v=20261222g" />
+<link rel="shortcut icon" type="image/png" href="assets/icon-192.png?v=20261222g" />
 <link rel="manifest" href="manifest.webmanifest" />
 <meta name="description" content="دار أُسوة للعلوم الشرعية — قسم المبتدئات: دورة علمية في مراحل متتابعة" />
 <script>
@@ -39,8 +39,8 @@
     });
   }
 </script>
-<link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png?v=uswa-logo" />
-<meta name="theme-color" content="#0b0a07" />
+<link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png?v=20261222g" />
+<meta name="theme-color" content="#2b0f1e" />
 <meta name="mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-title" content="أُسوة" />
@@ -52,12 +52,12 @@
 <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Noto+Naskh+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" />
 <style>
   :root{color-scheme:dark;
-    --bg:#0b0a07; --surface:#171410; --surface2:#201a11; --surface3:#2d2517;
-    --ink:#f2e8d0; --muted:#c8b48c; --line:#54431f;
-    --navy:#c9a24d; --navy-deep:#e8c877; --navy-soft:#2a2110;
-    --olive:#c9a24d; --olive-deep:#e0bd6e; --olive-soft:#241d10;
-    --gold:#d4af5f; --gold-deep:#d9b264; --gold-soft:#2a2110;
-    --gold-bright:#f0d48a; --gold-pale:#f0dfae; --on-gold:#241a05; --field:#100d08;
+    --bg:#2b0f1e; --surface:#3a1628; --surface2:#471d33; --surface3:#5a2742;
+    --ink:#fdeef4; --muted:#eec3d4; --line:#7a3a56;
+    --navy:#e8a2bd; --navy-deep:#f6c6d8; --navy-soft:#471d33;
+    --olive:#d4af5f; --olive-deep:#e8c877; --olive-soft:#3d1a2c;
+    --gold:#d4af5f; --gold-deep:#e8c877; --gold-soft:#471d33;
+    --gold-bright:#f0d48a; --gold-pale:#fbe3ee; --on-gold:#3a0f22; --field:#331224;
     --ok:#57b878; --ok-soft:#14281a; --bad:#e58a76; --bad-soft:#331714;
     --shadow:0 14px 34px rgba(0,0,0,.55); --radius:20px;
   }
@@ -65,7 +65,7 @@
   html{scroll-behavior:smooth}
   @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} *{transition:none!important} }
   body{margin:0;color:var(--ink);
-    background:radial-gradient(1100px 560px at 50% -180px,rgba(212,175,95,.16),rgba(212,175,95,0) 62%),var(--bg);
+    background:radial-gradient(1100px 560px at 50% -180px,rgba(236,120,165,.20),rgba(212,175,95,0) 62%),var(--bg);
     font-family:"IBM Plex Sans Arabic",system-ui,sans-serif;line-height:1.85;font-size:16.5px;
     padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
   button,input,textarea{font:inherit;color:inherit}
@@ -84,11 +84,11 @@
 
   .masthead{background:
       radial-gradient(900px 480px at 50% -60px,rgba(212,175,95,.30),rgba(212,175,95,0) 65%),
-      linear-gradient(180deg,#14100a 0%,#0b0a07 70%,#070604 100%);
+      linear-gradient(180deg,#3a1628 0%,#2b0f1e 70%,#220a17 100%);
     color:var(--ink);text-align:center;padding:40px 0 38px;border-bottom:3px solid var(--gold)}
   .logo-frame{position:relative;max-width:680px;margin:6px auto 26px;padding:10px;
-    border:2px solid var(--gold);border-radius:22px;background:#070604;
-    box-shadow:0 0 0 5px #0b0a07,0 0 0 6px rgba(212,175,95,.55),
+    border:2px solid var(--gold);border-radius:22px;background:#220a17;
+    box-shadow:0 0 0 5px #2b0f1e,0 0 0 6px rgba(212,175,95,.55),
       0 0 64px rgba(212,175,95,.38),0 24px 54px rgba(0,0,0,.65)}
   .logo-frame::before,.logo-frame::after{content:"";position:absolute;width:34px;height:34px;
     border:3px solid var(--gold-bright);pointer-events:none;z-index:1}
@@ -97,7 +97,7 @@
   .logo-frame::after{bottom:-9px;inset-inline-end:-9px;border-inline-start:none;border-top:none;
     border-end-end-radius:14px}
   .logo-frame img{display:block;width:100%;height:auto;border-radius:14px;
-    aspect-ratio:1536/1198;object-fit:cover;object-position:50% 100%;
+    aspect-ratio:1406/1119;object-fit:cover;object-position:50% 50%;
     filter:saturate(1.06) contrast(1.04) brightness(1.03)}
   .masthead .over{color:var(--gold-bright);font-size:1rem;font-weight:600;margin:0 0 4px}
   .masthead h1{color:var(--gold-bright);font-size:clamp(2rem,5.5vw,3.1rem);font-weight:700;
@@ -318,8 +318,8 @@
     padding:18px 22px;font-family:"Noto Naskh Arabic",serif;font-size:1.18rem;line-height:2;margin:0 0 18px}
   .audio-box{display:flex;align-items:center;gap:16px}
   .audio-logo{position:relative;flex:none;width:72px;height:72px;border-radius:50%;overflow:hidden;
-    border:2px solid var(--gold);background:#070604;box-shadow:0 0 0 3px rgba(212,175,95,.25),0 8px 20px rgba(0,0,0,.55)}
-  .audio-logo img{position:absolute;width:186%;max-width:none;inset-inline-start:-50%;top:-7%}
+    border:2px solid var(--gold);background:#220a17;box-shadow:0 0 0 3px rgba(212,175,95,.25),0 8px 20px rgba(0,0,0,.55)}
+  .audio-logo img{position:absolute;width:186%;max-width:none;inset-inline-start:-43%;top:-24%}
   .audio-main{flex:1;min-width:0}
   .audio-main audio{display:block;width:100%;margin-top:10px}
   @media (max-width:640px){
@@ -484,14 +484,14 @@
   .prog-item details{margin-top:10px}
   .prog-item summary{cursor:pointer;font-weight:600;color:var(--olive-deep)}
   .prog-item ul{margin:8px 0 0;padding-inline-start:20px;color:var(--muted)}
-  .cert{background:#17130b;border:3px double var(--gold);box-shadow:var(--shadow);border-radius:20px;padding:34px 30px;
+  .cert{background:#331224;border:3px double var(--gold);box-shadow:var(--shadow);border-radius:20px;padding:34px 30px;
     text-align:center;margin-top:20px}
   .cert img{width:min(420px,100%);border-radius:14px;border:1.5px solid var(--gold);
     aspect-ratio:1536/1198;object-fit:cover;object-position:50% 100%}
   .cert h3{font-size:2rem;margin:18px 0 6px}
   .cert .who{font-family:"Amiri",serif;font-size:1.6rem;color:var(--olive-deep);margin:10px 0}
   .cert p{color:var(--muted);margin:6px 0}
-  footer{margin-top:56px;background:#070604;color:var(--gold-pale);text-align:center;padding:36px 0 44px;
+  footer{margin-top:56px;background:#220a17;color:var(--gold-pale);text-align:center;padding:36px 0 44px;
     border-top:4px solid var(--gold)}
   footer .serif{color:var(--gold-bright);font-size:1.3rem}
   footer p{color:#b8a67e;margin:10px 0 0}
@@ -501,9 +501,9 @@
     transition:background .15s ease}
   .join-link:hover{background:rgba(212,175,95,.17)}
   .join-logo{position:relative;flex:none;width:104px;height:104px;border-radius:50%;overflow:hidden;
-    border:2px solid var(--gold);background:#070604;
+    border:2px solid var(--gold);background:#220a17;
     box-shadow:0 0 0 3px rgba(212,175,95,.25),0 10px 24px rgba(0,0,0,.45)}
-  .join-logo img{position:absolute;width:186%;max-width:none;inset-inline-start:-50%;top:-7%}
+  .join-logo img{position:absolute;width:186%;max-width:none;inset-inline-start:-43%;top:-24%}
   .join-link .join-title{font-family:"Amiri",serif;font-size:1.55rem;font-weight:700;
     color:var(--gold-bright);line-height:1.5}
   .join-link .join-text{font-size:1.05rem;font-weight:600;line-height:1.8}
@@ -521,7 +521,7 @@
   .book-window{position:fixed;inset:0;z-index:60;background:var(--bg);
     overflow-y:auto;overscroll-behavior:contain}
   .book-window-bar{position:sticky;top:0;z-index:5;color:var(--ink);padding:12px 0;
-    background:linear-gradient(120deg,#070604,#171208 60%,#241a09 135%);
+    background:linear-gradient(120deg,#220a17,#171208 60%,#241a09 135%);
     border-bottom:3px solid var(--gold);box-shadow:0 8px 24px rgba(0,0,0,.5)}
   .book-window-bar .wrap{display:flex;align-items:center;gap:14px}
   .back-btn{display:inline-flex;align-items:center;gap:8px;min-height:50px;padding:10px 22px;
@@ -624,14 +624,14 @@
     .lesson-chip{flex:1 1 42%;justify-content:center}
     .lesson-chip.compact{flex:0 1 auto}
   }
-  /* الوضع النهاري: فاتح مريح بلمسات ذهبية، والليلي الذهبي بالأسود هو الافتراضي */
+  /* الوضع النهاري: فاتح مريح بلمسات ذهبية، والليلي الوردي الملكي والذهبي هو الافتراضي */
   html[data-theme="day"]{color-scheme:light;
-    --bg:#f7f1e0; --surface:#fffdf6; --surface2:#f6eed8; --surface3:#eaddba;
-    --ink:#2e2410; --muted:#6d5c38; --line:#d9c48f;
-    --navy:#8a6a2a; --navy-deep:#5f4712; --navy-soft:#f1e5c4;
-    --olive:#8a6a2a; --olive-deep:#6d521c; --olive-soft:#f3ead0;
-    --gold:#b8913f; --gold-deep:#8a6a2a; --gold-soft:#f4e9cd;
-    --gold-bright:#c9a24d; --gold-pale:#5f4712; --on-gold:#2e230d; --field:#fffdf6;
+    --bg:#fdf0f4; --surface:#fff9fb; --surface2:#fbe7ee; --surface3:#f3cddc;
+    --ink:#4a1226; --muted:#8a4a63; --line:#e5b3c8;
+    --navy:#a4134f; --navy-deep:#7d0d3d; --navy-soft:#fbe7ee;
+    --olive:#9a6b1f; --olive-deep:#7a5514; --olive-soft:#f7ecd2;
+    --gold:#b8913f; --gold-deep:#8a5a12; --gold-soft:#fbe7ee;
+    --gold-bright:#c9a24d; --gold-pale:#7d0d3d; --on-gold:#3a0f22; --field:#fff9fb;
     --ok:#2e7d4f; --ok-soft:#e0f0e3; --bad:#a83232; --bad-soft:#f9e6e2;
     --shadow:0 10px 30px rgba(109,82,28,.14);
   }
@@ -639,9 +639,9 @@
     radial-gradient(1100px 560px at 50% -180px,rgba(184,145,63,.20),rgba(184,145,63,0) 62%),var(--bg)}
   html[data-theme="day"] .masthead{background:
       radial-gradient(900px 480px at 50% -60px,rgba(201,162,77,.35),rgba(201,162,77,0) 65%),
-      linear-gradient(180deg,#fdf8ec 0%,#f7f1e0 70%,#f1e5c4 100%)}
-  html[data-theme="day"] .logo-frame{background:#fffdf6;
-    box-shadow:0 0 0 5px #f7f1e0,0 0 0 6px rgba(184,145,63,.6),
+      linear-gradient(180deg,#fff5f8 0%,#fdf0f4 70%,#fbe0ea 100%)}
+  html[data-theme="day"] .logo-frame{background:#fff9fb;
+    box-shadow:0 0 0 5px #fdf0f4,0 0 0 6px rgba(184,145,63,.6),
       0 0 48px rgba(201,162,77,.45),0 20px 44px rgba(109,82,28,.25)}
   html[data-theme="day"] .masthead .over{color:var(--gold-deep)}
   html[data-theme="day"] .masthead h1{background:linear-gradient(180deg,#b8913f,#8a6a2a 58%,#6d521c);
@@ -650,12 +650,12 @@
   html[data-theme="day"] .cover{box-shadow:6px 10px 22px rgba(109,82,28,.3)}
   html[data-theme="day"] .stage-status.done,html[data-theme="day"] .msg.ok{color:#1c5c38}
   html[data-theme="day"] .opt.right .mark,html[data-theme="day"] .opt.wrong .mark{color:#fff}
-  html[data-theme="day"] .cert{background:#fffdf6}
-  html[data-theme="day"] footer{background:#f1e5c4;color:var(--gold-pale)}
+  html[data-theme="day"] .cert{background:#fff9fb}
+  html[data-theme="day"] footer{background:#fbe0ea;color:var(--gold-pale)}
   html[data-theme="day"] footer .serif{color:var(--navy-deep)}
   html[data-theme="day"] footer p{color:var(--muted)}
-  html[data-theme="day"] .toast>div{background:#2e2410;color:#f7f1e0}
-  html[data-theme="day"] .book-window-bar{background:linear-gradient(120deg,#fdf8ec,#f7f1e0 60%,#f1e5c4);
+  html[data-theme="day"] .toast>div{background:#4a1226;color:#fdf0f4}
+  html[data-theme="day"] .book-window-bar{background:linear-gradient(120deg,#fff5f8,#fdf0f4 60%,#fbe0ea);
     box-shadow:0 8px 24px rgba(109,82,28,.18)}
   html[data-theme="day"] .book-window-title span{color:var(--gold-deep)}
   html[data-theme="day"] .celebrate{background:rgba(46,36,16,.55)}
@@ -676,7 +676,7 @@
 <header class="masthead">
   <div class="wrap">
     <div class="logo-frame">
-      <img src="assets/logo-dar-uswa.webp" alt="شعار دار أُسوة للعلوم الشرعية — قناة أُسوة للعلوم الشرعية" />
+      <img src="assets/logo-dar-uswa.webp?v=20261222g" alt="شعار دار أُسوة للعلوم الشرعية — قناة أُسوة للعلوم الشرعية" />
     </div>
     <div class="welcome-audio-row">
       <button type="button" class="welcome-audio-btn" id="welcome-audio-btn" aria-pressed="false" aria-label="تشغيل الرسالة الترحيبية الصوتية">
@@ -730,11 +730,11 @@
       <span class="theme-label">المظهر:</span>
       <button type="button" id="theme-night" aria-pressed="true">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
-        ليلي ذهبي بالأسود
+        ليلي وردي ملكي وذهبي
       </button>
       <button type="button" id="theme-day" aria-pressed="false">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
-        نهاري فاتح
+        نهاري وردي فاتح
       </button>
     </div>
     <p class="theme-note">اختاري ما يريح عينيكِ؛ ويُحفظ اختياركِ تلقائياً على هذا الجهاز.</p>
@@ -838,7 +838,7 @@
     <div class="serif">«إنما الأعمال بالنيات، وإنما لكل امرئ ما نوى» — متفق عليه</div>
     <p>دار أُسوة للعلوم الشرعية · قسم المبتدئات · تعلّمٌ ومراجعةٌ وإنجاز</p>
     <a class="join-link no-print" href="https://docs.google.com/forms/d/1kQVe5Mz7dXMouaegxAOBFNWlu18zF09QYCoDmzbspxQ/viewform" target="_blank" rel="noopener noreferrer" aria-label="للانضمام إلى مجموعة أُسوة مبتدئات اضغطي الشعار — يُفتح نموذج التسجيل في نافذة جديدة">
-      <span class="join-logo"><img src="assets/logo-dar-uswa.webp" alt="شعار دار أُسوة للعلوم الشرعية" /></span>
+      <span class="join-logo"><img src="assets/logo-dar-uswa.webp?v=20261222g" alt="شعار دار أُسوة للعلوم الشرعية" /></span>
       <span class="join-title">مجموعة أُسوة مبتدئات</span>
       <span class="join-text">للانضمام إلى مجموعة أُسوة مبتدئات اضغطي الشعار</span>
     </a>
@@ -2550,7 +2550,7 @@
   /* ---------- الحالة ---------- */
   var state={}; /* bookId -> {lessons:{},cards:{},quiz:{},final:null|{score,total,passed}} */
   var studentName="", studentCode="";
-  var theme="night"; /* الافتراضي: ليلي ذهبي بالأسود، وللطالبة اختيار النهاري */
+  var theme="night"; /* الافتراضي: ليلي وردي ملكي وذهبي، وللطالبة اختيار النهاري */
   var currentBookId="madkhal", currentTab="lessons", currentLesson=0;
   var openCards={}, wrongPicks={}, quizPage=0, cardsShown=12;
   var examAnswers={}, examSubmitted=false;
@@ -2901,7 +2901,7 @@
         }).join("")+"</div>";
       var la=lessonAudio(b,li);
       var audio='<div class="hadith-text audio-box">'
-        +'<span class="audio-logo"><img src="assets/logo-dar-uswa.webp" alt="شعار دار أُسوة للعلوم الشرعية" /></span>'
+        +'<span class="audio-logo"><img src="assets/logo-dar-uswa.webp?v=20261222g" alt="شعار دار أُسوة للعلوم الشرعية" /></span>'
         +'<span class="audio-main"><b>'+esc(la.label)+'</b>'
         +'<audio controls preload="metadata" src="'+esc(la.src)+'"></audio></span></div>';
       var q=extra.q||b.quiz[li], applied="";
@@ -3454,13 +3454,13 @@
     if(theme==="night") return;
     applyTheme("night");
     persistLocal();
-    toast("الوضع الليلي: ذهبي بالأسود. حُفظ اختياركِ تلقائياً على هذا الجهاز.");
+    toast("الوضع الليلي: وردي ملكي وذهبي. حُفظ اختياركِ تلقائياً على هذا الجهاز.");
   });
   $("theme-day").addEventListener("click",function(){
     if(theme==="day") return;
     applyTheme("day");
     persistLocal();
-    toast("الوضع النهاري الفاتح بلمسات ذهبية. حُفظ اختياركِ تلقائياً على هذا الجهاز.");
+    toast("الوضع النهاري الوردي الفاتح بلمسات ذهبية. حُفظ اختياركِ تلقائياً على هذا الجهاز.");
   });
   applyTheme("night");
 
@@ -3682,7 +3682,7 @@
     lines.push("ملف إنجازي — دار أُسوة للعلوم الشرعية، قسم المبتدئات (دورة علمية)");
     if(studentName) lines.push("اسم الطالبة: "+studentName);
     if(studentCode) lines.push("رمز الطالبة الخاص: "+studentCode);
-    lines.push("المظهر المختار: "+(theme==="day"?"نهاري فاتح":"ليلي ذهبي بالأسود"));
+    lines.push("المظهر المختار: "+(theme==="day"?"نهاري وردي فاتح":"ليلي وردي ملكي وذهبي"));
     lines.push("الحفظ على جهاز الدراسة تلقائي؛ وهذا الملف احتياط لنقل الإنجاز إلى جهاز آخر.");
     lines.push("نسبة الإنجاز العامة في مراحل الدورة الحالية: "+o.pct+"٪ ("+o.done+" من "+o.total+" خطوة)");
     lines.push("التدريبات المنجزة: "+o.quiz);
@@ -3738,7 +3738,7 @@
     var b=bookById(id); if(!b||bookTotals(b).pct!==100) return;
     var who=certWho();
     $("cert-zone").innerHTML='<div class="cert" id="cert-card">'
-      +'<img src="assets/logo-dar-uswa.webp" alt="شعار دار أُسوة للعلوم الشرعية" />'
+      +'<img src="assets/logo-dar-uswa.webp?v=20261222g" alt="شعار دار أُسوة للعلوم الشرعية" />'
       +"<h3>شهادة إتمام</h3>"
       +"<p>تشهد دار أُسوة للعلوم الشرعية — قسم المبتدئات — بأن</p>"
       +'<div class="who">'+who+"</div>"
@@ -3755,7 +3755,7 @@
     var b=bookById(id); if(!b) return;
     var who=certWho();
     var day=theme==="day";
-    var cBg=day?"#f7f1e0":"#0b0a07", cCard=day?"#fffdf6":"#17130b", cInk=day?"#2e2410":"#f2e8d0",
+    var cBg=day?"#f7f1e0":"#2b0f1e", cCard=day?"#fffdf6":"#331224", cInk=day?"#2e2410":"#f2e8d0",
         cGold=day?"#b8913f":"#d4af5f", cHead=day?"#8a6a2a":"#f0d48a", cWho=day?"#6d521c":"#e0bd6e",
         cMuted=day?"#6d5c38":"#c8b48c";
     var html='<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">'

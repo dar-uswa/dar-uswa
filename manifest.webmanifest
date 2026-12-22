@@ -12,27 +12,27 @@
     "standalone",
     "minimal-ui"
   ],
-  "background_color": "#0b0a07",
-  "theme_color": "#0b0a07",
+  "background_color": "#2b0f1e",
+  "theme_color": "#a4134f",
   "categories": [
     "education"
   ],
   "prefer_related_applications": false,
   "icons": [
     {
-      "src": "assets/icon-192.png",
+      "src": "assets/icon-192.png?v=20261222g",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "assets/icon-512.png",
+      "src": "assets/icon-512.png?v=20261222g",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "assets/icon-maskable-512.png",
+      "src": "assets/icon-maskable-512.png?v=20261222g",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
