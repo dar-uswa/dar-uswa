@@ -298,6 +298,9 @@
     border-radius:50%;background:var(--surface2);font-weight:700;font-size:.88rem}
   .lesson-chip[aria-current="true"]{background:linear-gradient(180deg,var(--gold-bright),var(--gold));border-color:var(--gold-bright);color:var(--on-gold)}
   .lesson-chip[aria-current="true"] .n{background:rgba(36,26,5,.18)}
+  .lesson-chip.locked{opacity:.55;filter:grayscale(.4)}
+  .locked-box{text-align:center;padding:28px 18px}
+  .locked-box .lock-ic{width:44px;height:44px;color:var(--gold-deep)}
   .lesson-chip.done{border-color:var(--olive)}
   .lesson-chip.done .n{background:var(--olive-soft);color:var(--olive-deep)}
 
@@ -1030,7 +1033,7 @@
     var n=(li+1<10?"0":"")+(li+1);
     var src=(b.id==="madkhal"&&li===0)
       ?"assets/madkhal-lesson1-female.mp3?v=20261222d"
-      :"assets/audio/"+b.id+"-"+n+".mp3"+(b.id==="madkhal"?"?v=20261222d":(b.id==="jami"?"?v=20261222i":""));
+      :"assets/audio/"+b.id+"-"+n+".mp3"+(b.id==="madkhal"?"?v=20261222d":(b.id==="jami"?"?v=20261222j":""));
     var label=(b.id==="jami")
       ?"استمعي للحديث "+(ORDINALS[li]||arNum(li+1))+" كاملًا: "+b.lessons[li][0]
       :"استمعي لملخص "+b.unit+" "+(ORDINALS[li]||arNum(li+1))+": "+b.lessons[li][0];
@@ -2750,7 +2753,7 @@
     lessons:HADITHS.map(function(h,i){
       var x=JAMI_EXTRA[i];
       return [h[0],"أن تفهمي معنى الحديث ومسائله وقاعدته وتعملي به",
-        [h[3]],20,{hadith:h[1],fullText:"assets/jami/hadith-"+(i+1<10?"0":"")+(i+1)+".html?v=20261222e",fullPdf:"assets/jami/pdf/hadith-"+(i+1<10?"0":"")+(i+1)+".pdf?v=20261222f",pdfPages:"الصفحات "+arNum(JAMI_PAGES[i])+"–"+arNum(i<49?JAMI_PAGES[i+1]-1:933),fields:[
+        [h[3]],20,{hadith:h[1],fullText:"assets/jami/hadith-"+(i+1<10?"0":"")+(i+1)+".html?v=20261222e",fullPdf:"assets/jami/pdf/hadith-"+(i+1<10?"0":"")+(i+1)+".pdf?v=20261222j",pdfPages:"الصفحات "+arNum(JAMI_PAGES[i])+"–"+arNum(i<49?JAMI_PAGES[i+1]-1:933),fields:[
           ["رقم الحديث","الحديث "+(i+1)+" من الأحاديث الخمسين"],
           ["الجزء والصفحة","مجلد واحد بترقيم متصل — يبدأ شرح الحديث في ص "+arNum(JAMI_PAGES[i])+" من طبعة دار ابن الجوزي بتحقيق د. ماهر ياسين الفحل (الأولى، ١٤٤٢هـ)"],
           ["التخريج المشهور",h[2]],
@@ -2890,7 +2893,8 @@
   var BOOK_PDF={
     madkhal:{pdf:"assets/books/madkhal.pdf?v=20261222d",cover:"assets/books/madkhal-cover.jpg?v=20261222d",dir:"assets/books/madkhal/",v:"?v=20261222d"},
     tazim:{pdf:"assets/books/tazeem.pdf",cover:"assets/books/tazeem-cover.jpg",dir:"assets/books/tazeem/"},
-    qawaid:{pdf:"assets/books/qawaid.pdf?v=20261222h",cover:"assets/books/qawaid-cover.jpg?v=20261222h",dir:"assets/books/qawaid/",v:"?v=20261222h"}
+    qawaid:{pdf:"assets/books/qawaid.pdf?v=20261222h",cover:"assets/books/qawaid-cover.jpg?v=20261222h",dir:"assets/books/qawaid/",v:"?v=20261222h"},
+    jami:{cover:"assets/books/jami-cover.jpg?v=20261222k",coverOnly:true}
   };
   var LESSON_PAGES={
     madkhal:["٣–٤","٥–٦","٦–٧","٨–٩","١٠–١١","١٢–٢٠"],
@@ -2911,6 +2915,7 @@
   function mapCoverHTML(b){
     var bp=BOOK_PDF[b.id];
     if(!bp) return coverHTML(b);
+    if(bp.coverOnly) return '<img src="'+bp.cover+'" alt="غلاف كتاب '+esc(b.title)+'" loading="lazy" style="width:100%;height:auto;aspect-ratio:2/3;object-fit:cover;border-radius:6px 12px 12px 6px;display:block" />';
     return '<a class="map-cover-link" data-book-pdf="1" href="'+bp.pdf+'" target="_blank" rel="noopener"'
       +' aria-label="فتح كتاب '+esc(b.title)+' PDF كاملًا">'
       +'<img src="'+bp.cover+'" alt="غلاف كتاب '+esc(b.title)+'" loading="lazy" />'
@@ -3109,6 +3114,16 @@
       +icon+label+' <span class="n">'+arNum(done)+"/"+arNum(total)+"</span></button>";
   }
 
+  function hadithLocked(b,i,p){
+    if(b.id!=="jami"||i===0) return false;
+    if(p.lessons[i]||p.quiz[i]) return false;
+    return !(p.lessons[i-1]||p.quiz[i-1]);
+  }
+  function lockedHTML(n){
+    return '<article class="reading locked-box"><span class="lock-ic">'+ICONS.lock+'</span>'
+      +'<h4 class="lesson-title">الحديث '+arNum(n)+' مقفل</h4>'
+      +'<p class="para">أنهي الحديث السابق أولًا، ثم يُفتح لكِ هذا الحديث بإذن الله.</p></article>';
+  }
   function renderStudy(){
     var b=bookById(currentBookId); if(!b) return;
     var t=bookTotals(b), p=prog(b.id);
@@ -3130,7 +3145,7 @@
       +'<button type="button" class="cover-lessons-btn" data-goto-lessons="1" aria-label="الذهاب إلى قائمة '+esc(b.units)+'">'
       +(bpHead?'<img src="'+bpHead.cover+'" alt="غلاف كتاب '+esc(b.title)+'" style="width:100%;height:auto;aspect-ratio:2/3;object-fit:cover;border-radius:6px 12px 12px 6px;border:2px solid var(--gold-bright);display:block" />':coverHTML(b))
       +"</button>"
-      +(bpHead?'<a class="study-pdf-link" data-book-pdf="1" href="'+bpHead.pdf+'" target="_blank" rel="noopener">فتح الكتاب PDF كاملًا</a>':"")
+      +(bpHead&&bpHead.pdf?'<a class="study-pdf-link" data-book-pdf="1" href="'+bpHead.pdf+'" target="_blank" rel="noopener">فتح الكتاب PDF كاملًا</a>':"")
       +"</div><div>"
       +'<span class="step" style="color:var(--gold-deep);font-weight:700">'+stageName(idx)+" من خريطة المرحلة الأولى – قسم المبتدئات"+"</span>"
       +"<h3>"+esc(b.title)+"</h3>"
@@ -3161,10 +3176,12 @@
       var compact=b.lessons.length>12;
       var list='<div class="lesson-list" id="lesson-list" role="group" aria-label="قائمة '+esc(b.units)+'">'
         +b.lessons.map(function(x,i){
-          return '<button type="button" class="lesson-chip'+(compact?" compact":"")+(p.lessons[i]?" done":"")+'" data-lesson-select="'+i+'"'
-            +(i===li?' aria-current="true"':"")+' title="'+esc(x[0])+'"><span class="n">'+arNum(i+1)+"</span>"
-            +(compact?"":esc(b.unit)+" "+arNum(i+1))+(p.lessons[i]?" ✓":"")+"</button>";
+          var lk=hadithLocked(b,i,p);
+          return '<button type="button" class="lesson-chip'+(compact?" compact":"")+(p.lessons[i]?" done":"")+(lk?" locked":"")+'" data-lesson-select="'+i+'"'
+            +(i===li?' aria-current="true"':"")+' title="'+(lk?"أنهي الحديث السابق أولًا":esc(x[0]))+'"><span class="n">'+arNum(i+1)+"</span>"
+            +(compact?"":esc(b.unit)+" "+arNum(i+1))+(p.lessons[i]?" ✓":(lk?" 🔒":""))+"</button>";
         }).join("")+"</div>";
+      var lockedNow=hadithLocked(b,li,p);
       var la=lessonAudio(b,li);
       var audio='<div class="hadith-text audio-box">'
         +'<span class="audio-logo"><img src="assets/logo-dar-uswa.webp?v=20261222g" alt="شعار دار أُسوة للعلوم الشرعية" /></span>'
@@ -3184,6 +3201,7 @@
       var fields="";
       if(extra.fullText){
         fields='<div class="full-text-row"><a class="full-text-btn" href="'+esc(extra.fullPdf)+'" target="_blank" rel="noopener">'
+          +'<img src="assets/books/jami-cover.jpg?v=20261222k" alt="غلاف كتاب جامع العلوم والحكم" loading="lazy" style="width:34px;height:48px;object-fit:cover;border-radius:3px 6px 6px 3px;vertical-align:middle;margin-inline-end:8px" />'
           +'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>'
           +"أوراق هذا الحديث من الكتاب PDF — "+esc(extra.pdfPages)+" من المطبوع</a>"
           +'<p class="full-text-note">صفحات الكتاب نفسها من الطبعة المعتمدة (تحقيق د. ماهر ياسين الفحل، دار ابن الجوزي) مقسمة بحسب هذا الحديث وحده.</p>'
@@ -3207,7 +3225,7 @@
       }
       var foot='<div class="reading-foot">'
         +'<button type="button" class="nav-btn" data-lesson-nav="-1"'+(li===0?" disabled":"")+">"+esc(b.unit)+" السابق</button>"
-        +'<button type="button" class="nav-btn" data-lesson-nav="1"'+(li>=b.lessons.length-1?" disabled":"")+">"+esc(b.unit)+" التالي</button>"
+        +'<button type="button" class="nav-btn" data-lesson-nav="1"'+(li>=b.lessons.length-1||hadithLocked(b,li+1,p)?" disabled":"")+">"+esc(b.unit)+" التالي"+(hadithLocked(b,li+1,p)?" 🔒":"")+"</button>"
         +'<span class="spacer"></span>'
         +'<button type="button" class="done-btn'+(ldone?" is-done":"")+'" data-lesson="'+li+'" aria-pressed="'+ldone+'">'
         +(ldone?ICONS.check+"أتممتُ "+esc(b.unit)+" "+arNum(li+1):"أتممتُ هذا "+esc(b.unit))+"</button>"
@@ -3249,11 +3267,13 @@
         +l[2].map(function(pt){ return '<p class="para">'+esc(pt)+"</p>"; }).join("")
         +bookPdfHTML(b,li,extra)+fields+applied+foot+"</article>";
       }
+      if(lockedNow) body=list+lockedHTML(li+1);
     } else if(currentTab==="review"){
       var shown=Math.min(cardsShown,b.cards.length);
       body='<p class="review-note">اقرئي السؤال، وحاولي استحضار جوابه من ذهنكِ، ثم اضغطي البطاقة لتقلبيها وتتحققي. '
         +'إذا أتقنتِها فعّلي زر «أتقنتها» لترتفع نسبة إنجازكِ.</p>'
         +'<div class="flips">'+b.cards.slice(0,shown).map(function(c,i){
+          if(hadithLocked(b,i,p)) return '<article class="flip-card locked-box"><span class="lock-ic">'+ICONS.lock+'</span><p class="para">بطاقة المراجعة '+arNum(i+1)+' مقفلة — أنهي الحديث السابق أولًا.</p></article>';
           var open=!!openCards[b.id+":"+i], mastered=!!p.cards[i];
           return '<article class="flip-card'+(open?" open":"")+(mastered?" mastered":"")+'">'
             +'<button type="button" class="flip-face" data-flip="'+i+'" aria-expanded="'+open+'">'
@@ -3280,6 +3300,7 @@
         +'<p class="review-note">أسئلة فهم وتطبيق واستنباط متوسطة الصعوبة، بتصحيح فوري وتعليل بعد كل إجابة.</p>'
         +'<div class="quiz">'+slice.map(function(q,k){
           var i=start+k, solved=!!p.quiz[i], wrong=wrongPicks[b.id+":"+i];
+          if(hadithLocked(b,i,p)) return '<article class="q locked-box"><span class="lock-ic">'+ICONS.lock+'</span><p class="para">التدريب '+arNum(i+1)+' مقفل — أنهي الحديث السابق أولًا.</p></article>';
           return '<article class="q'+(solved?" correct":"")+'">'
             +'<div class="q-top"><span class="q-num">التدريب '+arNum(i+1)+"</span><h4>"+esc(q[0])+"</h4></div>"
             +'<div class="opts">'+optionsHTML(q,i,solved,wrong,"quiz")+"</div>"
