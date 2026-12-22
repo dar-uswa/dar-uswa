@@ -782,8 +782,8 @@
 
   <section class="section" id="course-map" aria-labelledby="books-title" tabindex="-1">
     <div class="section-head">
-      <h2 id="books-title">خريطة المستوى</h2>
-      <p>هذه الخريطة تمثل مستوى واحداً هو قسم المبتدئات، والكتب الأربعة التي درسناها مفتوحة كلها: اضغطي على أي كتاب فتُفتح صفحته الخاصة
+      <h2 id="books-title">خريطة المرحلة الأولى – قسم المبتدئات</h2>
+      <p>هذه كتب المرحلة الأولى، وهي مفتوحة كلها لأننا درسناها: اضغطي على أي كتاب فتُفتح صفحته الخاصة
         في نافذة مستقلة للدراسة والمراجعة والتدريب، وارجعي منها بزر «عودة إلى الخريطة».
         ولكل كتاب نسبة إنجاز مستقلة وشهادة إتمام عند إكماله.
         أما الكتاب القادم فمغلق بانتظار الكتاب الجديد الذي ستعطينا إياه الشيخة.</p>
@@ -2742,11 +2742,11 @@
     $("stat-quiz").textContent=arNum(o.quiz);
     $("stat-final").textContent=o.finals===0?"لم يُجرَ بعد":arNum(o.finals)+" من "+arNum(BOOKS.length);
     var greet=$("student-greeting");
-    if(studentName){ greet.hidden=false; greet.textContent="أهلاً بكِ، يا "+studentName+"، في خريطة مستواكِ."; }
+    if(studentName){ greet.hidden=false; greet.textContent="أهلاً بكِ، يا "+studentName+"، في خريطة المرحلة الأولى."; }
     else greet.hidden=true;
     var btn=$("continue-btn");
     if(o.done===0) btn.textContent="ابدئي الكتاب الأول";
-    else if(o.done>=o.total) btn.textContent="أتممتِ كتب هذا المستوى الحالي — راجعي ما شئتِ";
+    else if(o.done>=o.total) btn.textContent="أتممتِ كتب المرحلة الأولى الحالية — راجعي ما شئتِ";
     else btn.textContent="تابعي كتابكِ الحالي";
   }
 
@@ -2792,7 +2792,7 @@
       +'<article class="future-card stage-card">'
       +'<span class="stage-status locked">'+ICONS.lock+"مغلق — بانتظار الكتاب الجديد القادم</span>"
       +"<h3>"+stageName(BOOKS.length)+" — الكتاب الجديد القادم</h3>"
-      +"<p>المغلق الوحيد في الخريطة هو هذا الكتاب القادم؛ فإذا أعطتنا الشيخة الكتاب الجديد "
+      +"<p>المغلق الوحيد في الخريطة هو هذا الكتاب القادم من كتب المرحلة الأولى؛ فإذا أعطتنا الشيخة الكتاب الجديد "
       +"أُضيف هنا وفُتح للدراسة، وتبقى إنجازاتكِ في الكتب المدروسة محفوظة كما هي.</p>"
       +'<button type="button" class="btn btn-ghost" disabled>'+ICONS.lock+"الكتاب القادم مغلق</button>"
       +"</article></div>";
@@ -2864,7 +2864,7 @@
           +'<button type="button" class="btn btn-primary small" data-study="'+next.id+'">انتقلي إلى '+stageName(idx+1)+"</button></div>"
         :'<div class="next-stage"><p>عند إتمام '+stageName(idx)+' يُفتح لكِ '+stageName(idx+1)+': «'+esc(next.title)+'».</p></div>')
       :(t.pct===100
-        ?'<div class="next-stage"><p><b>أتممتِ آخر كتب هذا المستوى الحالي.</b> وسيُضاف كتاب جديد في الخريطة كلما أعطتنا الشيخة كتاباً جديداً.</p></div>'
+        ?'<div class="next-stage"><p><b>أتممتِ آخر كتب المرحلة الأولى الحالية.</b> وسيُضاف الكتاب الجديد ضمن كتب المرحلة الأولى كلما أعطتنا الشيخة كتاباً جديداً، ما لم تُعلن مرحلة جديدة.</p></div>'
         :"");
     var bpHead=BOOK_PDF[b.id];
     var head='<div class="study-head"><div class="cover-wrap">'
@@ -2873,7 +2873,7 @@
       +"</button>"
       +(bpHead?'<a class="study-pdf-link" data-book-pdf="1" href="'+bpHead.pdf+'" target="_blank" rel="noopener">فتح الكتاب PDF كاملًا</a>':"")
       +"</div><div>"
-      +'<span class="step" style="color:var(--gold-deep);font-weight:700">'+stageName(idx)+" من خريطة المستوى"+"</span>"
+      +'<span class="step" style="color:var(--gold-deep);font-weight:700">'+stageName(idx)+" من خريطة المرحلة الأولى – قسم المبتدئات"+"</span>"
       +"<h3>"+esc(b.title)+"</h3>"
       +'<div class="author">تأليف: '+esc(b.author)+"</div>"
       +'<div class="meta"><span class="tag">'+esc(b.theme)+'</span><span class="tag level">المستوى: '+esc(b.level)+"</span>"
@@ -3120,7 +3120,7 @@
     var nextNote=next
       ?(next.open?" و"+stageName(i+1)+" «"+next.title+"» مفتوح لكِ متى شئتِ."
                  :" وفُتح لكِ "+stageName(i+1)+": «"+next.title+"».")
-      :" وسيُضاف كتاب جديد في الخريطة كلما أعطتنا الشيخة كتاباً جديداً.";
+      :" وسيُضاف الكتاب الجديد ضمن كتب المرحلة الأولى كلما أعطتنا الشيخة كتاباً جديداً، ما لم تُعلن مرحلة جديدة.";
     showCelebration({
       stars:5, stage:true,
       title:"مبارك إتمام الكتاب"+(studentName?" يا "+studentName:""),
