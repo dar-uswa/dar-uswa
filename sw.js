@@ -1,5 +1,5 @@
 /* دار أُسوة للعلوم الشرعية — قسم المبتدئات */
-var CACHE = "dar-uswa-v5-20261222e";
+var CACHE = "dar-uswa-v6-20261222f";
 var SHELL = [
   "./",
   "index.html",
