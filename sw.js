@@ -1,5 +1,5 @@
 /* دار أُسوة للعلوم الشرعية — قسم المبتدئات */
-var CACHE = "dar-uswa-v14-20261222n";
+var CACHE = "dar-uswa-v15-20261222p";
 var SHELL = [
   "./",
   "index.html",
@@ -33,14 +33,24 @@ self.addEventListener("fetch", function (event) {
   if (request.method !== "GET") return;
   var url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
-  /* الصوتيات تُبث بطلبات نطاق (Range)؛ نتركها للشبكة مباشرة حتى لا يتعطل التشغيل أو التقديم */
+  /* ملفات PDF والصوتيات تذهب للشبكة مباشرة دون اعتراض:
+     اعتراض تنقّل PDF كان يسبب صفحة بيضاء في عارض الهاتف،
+     والصوتيات تُبث بطلبات نطاق (Range) */
+  if (/\.pdf$/i.test(url.pathname)) return;
+  if (/\.(mp3|m4a|ogg|wav)$/i.test(url.pathname)) return;
   if (request.headers.get("range")) return;
 
   if (request.mode === "navigate") {
+    /* صفحات HTML فقط (كشرح الحديث المكتوب)؛ لا نخزن ردًّا غير HTML مكان الصفحة الرئيسية */
     event.respondWith(
       fetch(request).then(function (response) {
-        var copy = response.clone();
-        caches.open(CACHE).then(function (cache) { cache.put("index.html", copy); });
+        var type = response.headers.get("content-type") || "";
+        if (response.ok && type.indexOf("text/html") !== -1 &&
+            (url.pathname === self.registration.scope.replace(self.location.origin, "") ||
+             /\/index\.html$/.test(url.pathname))) {
+          var copy = response.clone();
+          caches.open(CACHE).then(function (cache) { cache.put("index.html", copy); });
+        }
         return response;
       }).catch(function () {
         return caches.match("index.html");
