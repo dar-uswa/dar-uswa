@@ -35,7 +35,7 @@
   });
   if("serviceWorker" in navigator){
     window.addEventListener("load",function(){
-      navigator.serviceWorker.register("sw.js").catch(function(){});
+      navigator.serviceWorker.register("sw.js?v=20261222b").catch(function(){});
     });
   }
 </script>
@@ -1034,8 +1034,8 @@
   function lessonAudio(b,li){
     var n=(li+1<10?"0":"")+(li+1);
     var src=(b.id==="madkhal"&&li===0)
-      ?"assets/madkhal-lesson1-female.mp3"
-      :"assets/audio/"+b.id+"-"+n+".mp3";
+      ?"assets/madkhal-lesson1-female.mp3?v=20261222b"
+      :"assets/audio/"+b.id+"-"+n+".mp3"+(b.id==="madkhal"?"?v=20261222b":"");
     return {src:src,label:"استمعي لملخص "+b.unit+" "+(ORDINALS[li]||arNum(li+1))+": "+b.lessons[li][0]};
   }
   BOOKS[1].order="الكتاب الثاني"; BOOKS[1].unit="المعقد"; BOOKS[1].units="المعاقد العشرون";
@@ -2629,7 +2629,7 @@
     return out;
   }
   var BOOK_PDF={
-    madkhal:{pdf:"assets/books/madkhal.pdf",cover:"assets/books/madkhal-cover.jpg",dir:"assets/books/madkhal/"},
+    madkhal:{pdf:"assets/books/madkhal.pdf?v=20261222b",cover:"assets/books/madkhal-cover.jpg?v=20261222b",dir:"assets/books/madkhal/",v:"?v=20261222b"},
     tazim:{pdf:"assets/books/tazeem.pdf",cover:"assets/books/tazeem-cover.jpg",dir:"assets/books/tazeem/"},
     qawaid:{pdf:"assets/books/qawaid.pdf",cover:"assets/books/qawaid-cover.jpg",dir:"assets/books/qawaid/"}
   };
@@ -2642,7 +2642,7 @@
     var bp=BOOK_PDF[b.id]; if(!bp) return "";
     var n=(li+1<10?"0":"")+(li+1);
     var pages=(extra&&extra.page)?extra.page:((LESSON_PAGES[b.id]||[])[li]||"");
-    return '<div class="book-pdf-row"><a class="book-pdf-link" href="'+bp.dir+"lesson-"+n+'.pdf" target="_blank" rel="noopener"'
+    return '<div class="book-pdf-row"><a class="book-pdf-link" href="'+bp.dir+"lesson-"+n+'.pdf'+(bp.v||"")+'" target="_blank" rel="noopener"'
       +' aria-label="فتح أوراق '+esc(b.unit)+' المحصورة PDF من كتاب '+esc(b.title)+'">'
       +'<img src="'+bp.cover+'" alt="غلاف كتاب '+esc(b.title)+'" loading="lazy" />'
       +'<span>أوراق '+esc(b.unit)+' المحصورة PDF'
@@ -3198,7 +3198,7 @@
       stageIntroAudio.addEventListener("ended",function(){ stageIntroAudio.currentTime=0; stageIntroSync(); });
       document.body.appendChild(stageIntroAudio);
     }
-    var src="assets/audio/stage-"+n+"-intro.mp3";
+    var src="assets/audio/stage-"+n+"-intro.mp3"+(n==="1"?"?v=20261222b":"");
     if(stageIntroBtn!==btn||stageIntroAudio.getAttribute("src")!==src){
       stageIntroAudio.src=src; stageIntroAudio.currentTime=0;
     }
