@@ -35,7 +35,7 @@
   });
   if("serviceWorker" in navigator){
     window.addEventListener("load",function(){
-      navigator.serviceWorker.register("sw.js?v=20261222d").catch(function(){});
+      navigator.serviceWorker.register("sw.js?v=20261222e").catch(function(){});
     });
   }
 </script>
@@ -2486,7 +2486,7 @@
     lessons:HADITHS.map(function(h,i){
       var x=JAMI_EXTRA[i];
       return [h[0],"أن تفهمي معنى الحديث ومسائله وقاعدته وتعملي به",
-        [h[3]],20,{hadith:h[1],fullText:"assets/jami/hadith-"+(i+1<10?"0":"")+(i+1)+".html",fields:[
+        [h[3]],20,{hadith:h[1],fullText:"assets/jami/hadith-"+(i+1<10?"0":"")+(i+1)+".html?v=20261222e",fullPdf:"assets/jami/pdf/hadith-"+(i+1<10?"0":"")+(i+1)+".pdf?v=20261222e",pdfPages:"الصفحات "+arNum(JAMI_PAGES[i])+"–"+arNum(i<49?JAMI_PAGES[i+1]-1:950),fields:[
           ["رقم الحديث","الحديث "+(i+1)+" من الأحاديث الخمسين"],
           ["الجزء والصفحة","مجلد واحد بترقيم متصل — يبدأ شرح الحديث في ص "+arNum(JAMI_PAGES[i])+" من طبعة دار ابن كثير بتعليق وتحقيق د. ماهر ياسين الفحل (الأولى، ١٤٢٩هـ - ٢٠٠٨م)"],
           ["التخريج المشهور",h[2]],
@@ -2919,10 +2919,11 @@
       }
       var fields="";
       if(extra.fullText){
-        fields='<div class="full-text-row"><a class="full-text-btn" href="'+esc(extra.fullText)+'" target="_blank" rel="noopener">'
+        fields='<div class="full-text-row"><a class="full-text-btn" href="'+esc(extra.fullPdf)+'" target="_blank" rel="noopener">'
           +'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>'
-          +"أوراق هذا الحديث: الشرح الكامل من الكتاب</a>"
-          +'<p class="full-text-note">ملف مستقل فيه نص الحديث وشرح ابن رجب كاملًا لهذا الحديث وحده من الطبعة المعتمدة، بعلامات صفحات المطبوع.</p></div>';
+          +"أوراق هذا الحديث من الكتاب PDF — "+esc(extra.pdfPages)+" من المطبوع</a>"
+          +'<p class="full-text-note">صفحات الكتاب نفسها من الطبعة المعتمدة (تحقيق د. ماهر ياسين الفحل، دار ابن كثير) مقسمة بحسب هذا الحديث وحده.</p>'
+          +'<p class="full-text-note"><a href="'+esc(extra.fullText)+'" target="_blank" rel="noopener">أو اقرئي الشرح الكامل مكتوبًا</a></p></div>';
       }
       if(extra.fields){
         fields+='<div class="fields">'+extra.fields.map(function(f){
