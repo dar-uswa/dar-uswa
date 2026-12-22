@@ -342,6 +342,10 @@
     border-radius:14px;border:2px solid var(--gold-bright);
     background:linear-gradient(180deg,var(--gold-bright),var(--gold));color:var(--on-gold);
     font-size:1.02rem;font-weight:800}
+  .map-cover-link{display:block;text-decoration:none;text-align:center}
+  .map-cover-link img{width:100%;height:auto;aspect-ratio:2/3;object-fit:cover;border-radius:6px 12px 12px 6px;
+    border:2px solid var(--gold-bright);box-shadow:0 10px 28px rgba(212,175,95,.35);display:block}
+  .map-cover-hint{display:block;margin-top:8px;color:var(--gold-deep);font-size:.82rem;font-weight:700;line-height:1.5}
   .install-row{margin-top:18px;display:flex;flex-direction:column;align-items:center;gap:10px}
   .install-row[hidden]{display:none}
   .install-btn{display:inline-flex;align-items:center;gap:10px;min-height:56px;padding:12px 30px;
@@ -2601,16 +2605,32 @@
     return out;
   }
   var BOOK_PDF={
-    madkhal:{pdf:"assets/books/madkhal.pdf",cover:"assets/books/madkhal-cover.jpg"},
-    tazim:{pdf:"assets/books/tazeem.pdf",cover:"assets/books/tazeem-cover.jpg"},
-    qawaid:{pdf:"assets/books/qawaid.pdf",cover:"assets/books/qawaid-cover.jpg"}
+    madkhal:{pdf:"assets/books/madkhal.pdf",cover:"assets/books/madkhal-cover.jpg",dir:"assets/books/madkhal/"},
+    tazim:{pdf:"assets/books/tazeem.pdf",cover:"assets/books/tazeem-cover.jpg",dir:"assets/books/tazeem/"},
+    qawaid:{pdf:"assets/books/qawaid.pdf",cover:"assets/books/qawaid-cover.jpg",dir:"assets/books/qawaid/"}
   };
-  function bookPdfHTML(b){
+  var LESSON_PAGES={
+    madkhal:["٣–٤","٥–٦","٦–٧","٨–٩","١٠–١١","١٢–٢٠"],
+    tazim:["٧–٩","١٠–١٢","١٣–١٧","١٨–١٩","٢٠–٢٢","٢٣–٢٥","٢٦–٢٨","٢٩–٣١","٣٢–٣٤","٣٥–٣٧",
+      "٣٨–٣٩","٤٠–٤٢","٤٣–٤٥","٤٦–٤٩","٥٠–٥١","٥٢–٥٣","٥٤–٥٦","٥٧–٦٠","٦١–٦٤","٦٥–٦٨"]
+  };
+  function bookPdfHTML(b,li,extra){
     var bp=BOOK_PDF[b.id]; if(!bp) return "";
-    return '<div class="book-pdf-row"><a class="book-pdf-link" href="'+bp.pdf+'" target="_blank" rel="noopener"'
-      +' aria-label="فتح ملف كتاب '+esc(b.title)+' PDF">'
+    var n=(li+1<10?"0":"")+(li+1);
+    var pages=(extra&&extra.page)?extra.page:((LESSON_PAGES[b.id]||[])[li]||"");
+    return '<div class="book-pdf-row"><a class="book-pdf-link" href="'+bp.dir+"lesson-"+n+'.pdf" target="_blank" rel="noopener"'
+      +' aria-label="فتح جزئية هذا '+esc(b.unit)+' من كتاب '+esc(b.title)+' PDF">'
       +'<img src="'+bp.cover+'" alt="غلاف كتاب '+esc(b.title)+'" loading="lazy" />'
-      +'<span>اضغطي صورة الكتاب لفتح ملف الكتاب PDF</span></a></div>';
+      +'<span>اضغطي صورة الكتاب لفتح جزئية هذا '+esc(b.unit)+' من الكتاب PDF'
+      +(pages?" (الصفحات "+esc(pages)+" من ملف الكتاب)":"")+'</span></a></div>';
+  }
+  function mapCoverHTML(b){
+    var bp=BOOK_PDF[b.id];
+    if(!bp) return coverHTML(b);
+    return '<a class="map-cover-link" data-book-pdf="1" href="'+bp.pdf+'" target="_blank" rel="noopener"'
+      +' aria-label="فتح كتاب '+esc(b.title)+' PDF كاملًا">'
+      +'<img src="'+bp.cover+'" alt="غلاف كتاب '+esc(b.title)+'" loading="lazy" />'
+      +'<span class="map-cover-hint">اضغطي الغلاف لفتح الكتاب PDF</span></a>';
   }
   function coverHTML(b){
     return '<div class="cover '+b.cover+'" aria-hidden="true">'
@@ -2718,7 +2738,7 @@
       var label=st==="locked"?"المرحلة مقفلة"
         :(t.pct===100?"افتحي صفحة المرحلة للمراجعة":(t.done===0?"ابدئي المرحلة":"تابعي المرحلة"));
       var card='<article class="book-card stage-card'+(b.id===currentBookId?" active":"")+'">'
-        +'<div class="cover-wrap">'+coverHTML(b)+"</div><div>"
+        +'<div class="cover-wrap">'+mapCoverHTML(b)+"</div><div>"
         +'<div class="stage-head-row"><span class="step">'+stageName(i)+" · "+esc(b.order)+"</span>"
         +'<span class="stage-status '+status.cls+'">'+(st==="locked"?ICONS.lock:(st==="done"?ICONS.check:""))+status.text+"</span></div>"
         +"<h3>"+esc(b.title)+"</h3>"
@@ -2906,7 +2926,7 @@
           +'<button type="button" class="list-btn" data-scroll-list="1">قائمة '+esc(b.units)+"</button></div>"
           +'<p class="kicker">'+esc(b.unit)+" "+arNum(li+1)+" من "+arNum(b.lessons.length)+" · "+arNum(l[3])+" دقيقة</p>"
           +'<h4 class="lesson-title rule-title">'+esc(l[0])+"</h4>"
-          +audio+bookPdfHTML(b)
+          +audio+bookPdfHTML(b,li,extra)
           +'<div class="rule-box"><h5>عنوان القاعدة</h5>'
           +'<div class="rule-statement"><p class="stmt">'+esc(l[0])+"</p>"
           +(extra.verse?'<p class="bayt">'+esc(extra.verse)+"</p>":"")+"</div></div>"
@@ -2933,7 +2953,7 @@
         +(extra.verse?'<p class="verse">'+esc(extra.verse)+"</p>":"")
         +(extra.hadith?'<p class="hadith-text">قال رسول الله ﷺ: «'+esc(extra.hadith)+'»</p>':"")
         +l[2].map(function(pt){ return '<p class="para">'+esc(pt)+"</p>"; }).join("")
-        +bookPdfHTML(b)+fields+applied+foot+"</article>";
+        +bookPdfHTML(b,li,extra)+fields+applied+foot+"</article>";
       }
     } else if(currentTab==="review"){
       var shown=Math.min(cardsShown,b.cards.length);
@@ -3150,6 +3170,7 @@
       toast("هذه بطاقة القاعدة في منظومة القواعد الفقهية: البيت "+arNum(verseIdx+1)+".");
       return;
     }
+    if(e.target.closest("[data-book-pdf]")){ return; }
     if((el=e.target.closest("[data-study]"))){ openBook(el.getAttribute("data-study")); return; }
     if((el=e.target.closest("[data-tab]"))){
       currentTab=el.getAttribute("data-tab"); quizPage=0; cardsShown=12;
