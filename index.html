@@ -35,7 +35,7 @@
   });
   if("serviceWorker" in navigator){
     window.addEventListener("load",function(){
-      navigator.serviceWorker.register("sw.js?v=20261227d").catch(function(){});
+      navigator.serviceWorker.register("sw.js?v=20261227e").catch(function(){});
     });
   }
 </script>
@@ -49,7 +49,7 @@
 <title>دار أُسوة للعلوم الشرعية — قسم المبتدئات</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Noto+Naskh+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Noto+Naskh+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" />
 <style>
   :root{color-scheme:dark;
     --bg:#2b0f1e; --surface:#3a1628; --surface2:#471d33; --surface3:#5a2742;
@@ -66,7 +66,7 @@
   @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} *{transition:none!important} }
   body{margin:0;color:var(--ink);
     background:radial-gradient(1100px 560px at 50% -180px,rgba(236,120,165,.20),rgba(212,175,95,0) 62%),var(--bg);
-    font-family:"IBM Plex Sans Arabic",system-ui,sans-serif;line-height:1.85;font-size:16.5px;
+    font-family:"Noto Naskh Arabic","Amiri",serif;line-height:1.95;font-size:17.5px;
     padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
   button,input,textarea{font:inherit;color:inherit}
   button{cursor:pointer}
@@ -4302,7 +4302,7 @@
         cMuted=day?"#6d5c38":"#c8b48c";
     var html='<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">'
       +"<title>شهادة إتمام — "+esc(b.title)+"</title><style>"
-      +"body{font-family:serif;background:"+cBg+";margin:0;padding:40px 16px}"
+      +"body{font-family:'Noto Naskh Arabic','Amiri',serif;background:"+cBg+";margin:0;padding:40px 16px}"
       +".cert{max-width:720px;margin:auto;background:"+cCard+";border:3px double "+cGold+";border-radius:20px;padding:44px 36px;text-align:center;color:"+cInk+"}"
       +"h1{font-size:2.2rem;margin:10px 0;color:"+cHead+"}.who{font-size:1.6rem;color:"+cWho+";margin:12px 0}"
       +"p{color:"+cMuted+";line-height:2}.orn{color:"+cGold+";font-size:1.4rem}</style></head><body>"
