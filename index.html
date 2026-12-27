@@ -35,7 +35,7 @@
   });
   if("serviceWorker" in navigator){
     window.addEventListener("load",function(){
-      navigator.serviceWorker.register("sw.js?v=20261227a").catch(function(){});
+      navigator.serviceWorker.register("sw.js?v=20261227b").catch(function(){});
     });
   }
 </script>
@@ -340,6 +340,23 @@
   .fawaid-box ul{margin:0;padding-inline-start:24px}
   .fawaid-box li{font-family:"Noto Naskh Arabic",serif;font-size:1.14rem;line-height:2;margin-bottom:8px}
   .fawaid-box li::marker{color:var(--gold)}
+  .field.wide{grid-column:1/-1}
+  .fold-btn{display:flex;align-items:center;gap:10px;width:100%;min-height:52px;padding:12px 18px;
+    border-radius:14px;border:1.5px solid var(--gold-bright);cursor:pointer;text-align:start;
+    background:linear-gradient(180deg,var(--gold-bright),var(--gold));color:var(--on-gold);
+    font-family:"Amiri",serif;font-size:1.25rem;font-weight:700}
+  .fold-btn svg{width:22px;height:22px;flex:none}
+  .fold-btn .chev{margin-inline-start:auto;transition:transform .25s}
+  .fold-btn[aria-expanded="true"] .chev{transform:rotate(180deg)}
+  .fold-body{margin-top:14px}
+  .fold-body[hidden]{display:none}
+  .rich h6{font-family:"Amiri",serif;font-size:1.2rem;color:var(--olive-deep);margin:18px 0 6px}
+  .rich h6:first-child{margin-top:0}
+  .rich p{margin:0 0 10px;font-size:1rem;line-height:1.95}
+  .rich ul{margin:0 0 10px;padding-inline-start:24px}
+  .rich li{font-size:1rem;line-height:1.95;margin-bottom:4px}
+  .rich li::marker{color:var(--gold)}
+  .rich .note{border-inline-start:3px solid var(--gold);padding-inline-start:12px;color:var(--muted)}
   .rule-link-btn{display:inline-flex;align-items:center;gap:8px;margin-top:12px;min-height:48px;
     padding:10px 20px;border-radius:14px;border:1.5px solid var(--gold-bright);
     background:linear-gradient(180deg,var(--gold-bright),var(--gold));color:var(--on-gold);font-weight:700}
@@ -2786,6 +2803,67 @@
       "اللسان إن لم يُشغل بذكر الله شُغل بغيره؛ فمن مات ولسانه رطب من ذكر الله مات على خير عمل وأقربه إلى الله."],
    r:"لا توجد في منظومة القواعد الفقهية قاعدة مقابلة صريحة لملازمة الذكر؛ فالحديث خاتمة الكتاب في أعظم القربات وأيسرها، فلم يُربط ببيت منها.",v:0}
   ];
+
+  /* نص أرسلته المشرفة للحديث الأول ليكون تحت «أقوال الفقهاء والخلاف» خلف زر ينسدل */
+  var JAMI_H1_FUQAHA=
+    '<div class="rich">'
+    +'<h6>الحديث الأول: «إِنَّمَا الأَعْمَالُ بِالنِّيَّاتِ»</h6>'
+    +'<p>للإمام البخاري ومسلم رحمهما الله، وهو أول أحاديث جامع العلوم والحكم.</p>'
+    +'<p>سنتناول هنا اختلاف الفقهاء في المسائل المتعلقة بالنية، مع بيان مذاهبهم وأدلتهم، وربط ذلك بتأصيل ابن رجب رحمه الله.</p>'
+    +'<h6>أولاً: هل النية شرط لصحة جميع العبادات؟</h6>'
+    +'<p>اتفق الفقهاء على اعتبار النية في جملة من العبادات، لكنهم اختلفوا في مواضع اشتراطها، ومن أبرزها الوضوء.</p>'
+    +'<h6>1. مسألة اشتراط النية في الوضوء</h6>'
+    +'<p>موضع خلاف فقهي</p>'
+    +'<p><b>القول الأول:</b> النية شرط لصحة الوضوء.</p>'
+    +'<p>وهو مذهب:</p>'
+    +'<ul><li>الإمام مالك.</li><li>الإمام الشافعي.</li><li>الإمام أحمد.</li><li>أبي ثور وداود الظاهري.</li></ul>'
+    +'<p>واستدلوا بعموم حديث عمر رضي الله عنه: «إنما الأعمال بالنيات»، وقالوا: الوضوء عبادة، فلا يصح إلا بالنية.</p>'
+    +'<p><b>القول الثاني:</b> النية ليست شرطًا لصحة الوضوء.</p>'
+    +'<p>وهو مذهب:</p>'
+    +'<ul><li>الإمام أبي حنيفة.</li><li>الإمام سفيان الثوري.</li></ul>'
+    +'<p>واستدلوا بأن الوضوء يجمع بين معنى العبادة ومعنى النظافة وإزالة الحدث، وأن غسل الأعضاء يحصل به المقصود ولو لم توجد نية التعبد.</p>'
+    +'<p><b>سبب الخلاف:</b> هل الوضوء عبادة محضة، أم هو عبادة من جهة ونظافة وإزالة للحدث من جهة أخرى؟</p>'
+    +'<p>وقد بسط ابن رشد هذا الخلاف في بداية المجتهد. الموسوعة الفقهية - الدرر السنية</p>'
+    +'<h6>2. مسألة التلفظ بالنية</h6>'
+    +'<p>وهذه من المسائل التي تعرض لها ابن رجب صراحة.</p>'
+    +'<p><b>الأصل عند ابن رجب:</b> النية قصد القلب، ولا يجب التلفظ بما في القلب في شيء من العبادات.</p>'
+    +'<p>ثم ذكر أن بعض أصحاب الشافعي خرّجوا قولًا باشتراط التلفظ بالنية للصلاة، وأن المحققين من أصحاب المذهب غلطوا هذا القول.</p>'
+    +'<p>أما المتأخرون فاختلفوا:</p>'
+    +'<ul><li>منهم من استحب التلفظ بالنية.</li><li>ومنهم من كرهه.</li></ul>'
+    +'<p>ونقل ابن رجب عن الإمام أحمد أنه سئل: هل يقول شيئًا قبل تكبيرة الإحرام؟ فقال: لا.</p>'
+    +'<p>وهذا قد يدخل فيه عدم التلفظ بالنية. مقدمة التحقيق +1</p>'
+    +'<h6>3. مسألة التلفظ بالنية عند الإحرام بالحج</h6>'
+    +'<p>ذكر ابن رجب خلافًا مهمًّا:</p>'
+    +'<ul><li>أكثر السلف، ومنهم عطاء وطاووس والقاسم بن محمد والنخعي، قالوا: تجزئه النية عند الإهلال.</li>'
+    +'<li>ونقل عن ابن عمر رضي الله عنهما إنكاره على رجل قال عند إحرامه: اللهم إني أريد الحج أو العمرة، وقال له: «أتعلم الناس؟ أوليس الله يعلم ما في نفسك؟».</li>'
+    +'<li>ونص الإمام مالك على أنه لا يستحب أن يسمي ما أحرم به بهذه الصورة.</li></ul>'
+    +'<p>وبيّن ابن رجب أن تسمية النسك في التلبية شيء، والتلفظ بصيغة إنشاء النية قبل الإحرام شيء آخر. مقدمة التحقيق +1</p>'
+    +'<h6>4. مسألة تعيين النية في الصلاة</h6>'
+    +'<p>ذكر ابن رجب أن العلماء اختلفوا في وجوب تعيين الصلاة المفروضة عند النية.</p>'
+    +'<p>ومن الأقوال التي نقلها:</p>'
+    +'<ul><li>من العلماء من أوجب تعيين الصلاة، فلا بد أن ينوي الظهر أو العصر مثلًا.</li>'
+    +'<li>ومنهم من رأى أن نية فرض الوقت تكفي، ولو لم يستحضر اسم الصلاة بعينه، وهي رواية عن الإمام أحمد.</li></ul>'
+    +'<p>ويترتب على ذلك خلاف فيمن نسي صلاة فائتة ولم يعرف عينها، وكيفية قضائها. الخزانة</p>'
+    +'<h6>5. النية في العقود والمعاملات</h6>'
+    +'<p>وهذه من المسائل الدقيقة التي استدل فيها ابن رجب بالحديث.</p>'
+    +'<p>ذكر أن مالكًا وأحمد وغيرهما يرون عدم صحة بعض العقود التي يقصد بها المتعاقدان في الباطن التوصل إلى محرم، كأن تكون صورة البيع بيعًا، والمقصود الحقيقي الوصول إلى الربا.</p>'
+    +'<p>واستدلوا بقوله ﷺ: «وإنما لكل امرئ ما نوى».</p>'
+    +'<p>فالعبرة ليست بمجرد الصورة الظاهرة للعقد، بل يُنظر كذلك إلى حقيقته ومقصوده، مع مراعاة أحكام القضاء والظاهر. الخزانة +1</p>'
+    +'<h6>تأصيل مهم من كلام ابن رجب</h6>'
+    +'<p>ينبغي ألا نخلط بين معنيين للنية:</p>'
+    +'<ul><li><b>نية التمييز:</b> تمييز العبادة عن العادة، وتمييز العبادة بعضها عن بعض؛ كتمييز صيام الفرض عن صيام النفل.</li>'
+    +'<li><b>نية الإخلاص:</b> أن يقصد العبد بعمله وجه الله تعالى، لا الرياء ولا السمعة ولا حظوظ الدنيا.</li></ul>'
+    +'<p>وهذا التفريق مهم لفهم الحديث؛ لأن مسائل الفقهاء غالبًا تتعلق بالمعنى الأول، أما حقيقة قبول العمل وثوابه فتتعلق بالمعنى الثاني.</p>'
+    +'<p>الخزانة +1</p>'
+    +'<p>للمراجعة من أصل الكتاب: <a href="https://qurangallery.com/maktabah/book/4268/p/1?utm_source=chatgpt.com" target="_blank" rel="noopener">جامع العلوم والحكم – الحديث الأول، طبعة تحقيق شعيب الأرناؤوط</a>.</p>'
+    +'<h6>أسئلة للمناقشة والتطبيق في المجلس</h6>'
+    +'<ul><li>لماذا اختلف الفقهاء في اشتراط النية للوضوء، مع اتفاقهم على اشتراطها في الصلاة؟</li>'
+    +'<li>هل مجرد التلفظ بالنية يحقق الإخلاص؟</li>'
+    +'<li>ما الفرق بين نية العبادة ونية الإخلاص؟</li>'
+    +'<li>لماذا أنكر ابن عمر على الرجل التلفظ بصيغة إرادة الحج؟</li>'
+    +'<li>كيف يؤثر قصد المتعاقد في الحكم على العقد؟</li></ul>'
+    +'<p class="note"><b>تنبيه منهجي:</b> هذه المسائل منقولة عن ابن رجب وما أحال إليه من أقوال الفقهاء، وليست جميعها إجماعًا أو أقوالًا متفقًا عليها داخل كل مذهب. وينبغي في الدرس التفريق بين القول المعتمد والرواية والتخريج، وعدم نسبة قول إلى إمام إلا بدليله.</p>'
+    +'</div>';
   BOOKS.push({
     id:"jami", order:"الكتاب الرابع", title:"جامع العلوم والحكم",
     author:"عبد الرحمن بن أحمد بن رجب الحنبلي", theme:"الحديث وشرحه",
@@ -2803,7 +2881,7 @@
           ["التخريج المشهور",h[2]],
           ["درجته عند ابن رجب",x.d],
           ["الأحكام والمسائل المستخلصة",h[4]],
-          ["أقوال الفقهاء والخلاف",x.f],
+          ["أقوال الفقهاء والخلاف",i===0?JAMI_H1_FUQAHA:x.f,0,i===0?"html":""],
           ["القاعدة الفقهية ووجه الربط وربطها بالمنظومة",x.r,x.v||0]
         ],fawaid:x.b,
         fawaidNote:"فوائد مستخرجة بتلخيص من شرح ابن رجب للحديث في الطبعة المعتمدة (تحقيق د. ماهر ياسين الفحل، دار ابن الجوزي)، ابتداءً من ص "+arNum(JAMI_PAGES[i])+".",
@@ -3342,13 +3420,24 @@
             linkBtn='<button type="button" class="rule-link-btn" data-rule-link="'+(f[2]-1)+'">'
               +"افتحي بطاقة القاعدة في المنظومة: البيت "+arNum(f[2])+" «"+esc(QAWAID[f[2]-1][1])+"»</button>";
           }
+          if(f[0]==="أقوال الفقهاء والخلاف"){
+            return '<div class="field wide"><button type="button" class="fold-btn" data-fold="1" aria-expanded="false">'
+              +'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18"/><path d="M12 6c-1.5-1.6-4-2.5-7-2.5v13c3 0 5.5.9 7 2.5 1.5-1.6 4-2.5 7-2.5v-13c-3 0-5.5.9-7 2.5z"/></svg>'
+              +esc(f[0])
+              +'<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>'
+              +'<div class="fold-body" hidden>'+(f[3]==="html"?f[1]:"<p>"+esc(f[1])+"</p>")+"</div></div>";
+          }
           return '<div class="field"><h5>'+esc(f[0])+'</h5><p'+(pending?' class="pending"':"")+">"+esc(f[1])+"</p>"+linkBtn+"</div>";
         }).join("")+"</div>";
       }
       if(extra.fawaid&&extra.fawaid.length){
-        fields+='<div class="fawaid-box"><h5>فوائد من الكتاب</h5><ul>'
+        fields+='<div class="fawaid-box"><button type="button" class="fold-btn" data-fold="1" aria-expanded="false">'
+          +'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg>'
+          +"فوائد من الكتاب"
+          +'<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>'
+          +'<div class="fold-body" hidden><ul>'
           +extra.fawaid.map(function(fb){ return "<li>"+esc(fb)+"</li>"; }).join("")+"</ul>"
-          +(extra.fawaidNote?'<p class="rule-source">'+esc(extra.fawaidNote)+"</p>":"")+"</div>";
+          +(extra.fawaidNote?'<p class="rule-source">'+esc(extra.fawaidNote)+"</p>":"")+"</div></div>";
       }
       var foot='<div class="reading-foot">'
         +'<button type="button" class="nav-btn" data-lesson-nav="-1"'+(li===0?" disabled":"")+">"+esc(b.unit)+" السابق</button>"
@@ -3617,6 +3706,12 @@
   }
   document.addEventListener("click",function(e){
     var el;
+    if((el=e.target.closest("[data-fold]"))){
+      var fb=el.nextElementSibling, fOpen=el.getAttribute("aria-expanded")==="true";
+      el.setAttribute("aria-expanded",fOpen?"false":"true");
+      if(fb) fb.hidden=fOpen;
+      return;
+    }
     if(e.target.closest("[data-celebrate-close]")){ hideCelebration(); return; }
     if((el=e.target.closest("[data-celebrate-next-lesson]"))){
       hideCelebration();
