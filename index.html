@@ -35,7 +35,7 @@
   });
   if("serviceWorker" in navigator){
     window.addEventListener("load",function(){
-      navigator.serviceWorker.register("sw.js?v=20261227g").catch(function(){});
+      navigator.serviceWorker.register("sw.js?v=20261227h").catch(function(){});
     });
   }
 </script>
@@ -2866,8 +2866,7 @@
     +'<li>كيف يؤثر قصد المتعاقد في الحكم على العقد؟</li></ul>'
     +'<p class="note"><b>تنبيه منهجي:</b> هذه المسائل منقولة عن ابن رجب وما أحال إليه من أقوال الفقهاء، وليست جميعها إجماعًا أو أقوالًا متفقًا عليها داخل كل مذهب. وينبغي في الدرس التفريق بين القول المعتمد والرواية والتخريج، وعدم نسبة قول إلى إمام إلا بدليله.</p>'
     +'</div>';
-  /* أقوال الفقهاء والخلاف موسعة لبقية الأحاديث على طريقة الحديث الأول، من شرح ابن رجب */
-  /* نصوص أقوال الفقهاء الموسعة في assets/jami-fuqaha-rich.js وتُحمّل كسولًا عند فتح الزر */
+  /* أقوال الفقهاء والخلاف: نص المشرفة للحديث الأول، وملخصات قصيرة خفيفة لبقية الأحاديث */
   BOOKS.push({
     id:"jami", order:"الكتاب الرابع", title:"جامع العلوم والحكم",
     author:"عبد الرحمن بن أحمد بن رجب الحنبلي", theme:"الحديث وشرحه",
@@ -2885,7 +2884,7 @@
           ["التخريج المشهور",h[2]],
           ["درجته عند ابن رجب",x.d],
           ["الأحكام والمسائل المستخلصة",h[4]],
-          ["أقوال الفقهاء والخلاف",i===0?JAMI_H1_FUQAHA:'<div class="rich-slot" data-rich="'+(i+1)+'"><p>جارٍ تحميل أقوال الفقهاء والخلاف…</p></div>',0,"html"],
+          ["أقوال الفقهاء والخلاف",i===0?JAMI_H1_FUQAHA:x.f,0,i===0?"html":0],
           ["القاعدة الفقهية ووجه الربط وربطها بالمنظومة",x.r,x.v||0]
         ],fawaid:x.b,
         fawaidNote:"فوائد مستخرجة بتلخيص من شرح ابن رجب للحديث في الطبعة المعتمدة (تحقيق د. ماهر ياسين الفحل، دار ابن الجوزي)، ابتداءً من ص "+arNum(JAMI_PAGES[i])+".",
@@ -3711,37 +3710,12 @@
     if(pr&&pr.catch) pr.catch(function(){ stageIntroSync(); });
     stageIntroSync();
   }
-  /* تحميل كسول لنصوص أقوال الفقهاء الموسعة: لا تُطلب إلا عند فتح زرها */
-  var richLoading=false;
-  function fillRichSlots(){
-    if(!window.JAMI_FUQAHA_RICH) return;
-    var slots=document.querySelectorAll(".rich-slot[data-rich]");
-    for(var i=0;i<slots.length;i++){
-      var n=slots[i].getAttribute("data-rich");
-      if(window.JAMI_FUQAHA_RICH[n]){ slots[i].innerHTML=window.JAMI_FUQAHA_RICH[n]; slots[i].removeAttribute("data-rich"); }
-    }
-  }
-  function loadRich(){
-    if(window.JAMI_FUQAHA_RICH){ fillRichSlots(); return; }
-    if(richLoading) return;
-    richLoading=true;
-    var sc=document.createElement("script");
-    sc.src="assets/jami-fuqaha-rich.js?v=20261227g";
-    sc.onload=function(){ richLoading=false; fillRichSlots(); };
-    sc.onerror=function(){
-      richLoading=false;
-      var slots=document.querySelectorAll(".rich-slot[data-rich]");
-      for(var i=0;i<slots.length;i++) slots[i].innerHTML="<p>تعذّر التحميل، أغلقي الزر وافتحيه للمحاولة مرة أخرى.</p>";
-    };
-    document.head.appendChild(sc);
-  }
   document.addEventListener("click",function(e){
     var el;
     if((el=e.target.closest("[data-fold]"))){
       var fb=el.nextElementSibling, fOpen=el.getAttribute("aria-expanded")==="true";
       el.setAttribute("aria-expanded",fOpen?"false":"true");
       if(fb) fb.hidden=fOpen;
-      if(!fOpen&&fb&&fb.querySelector(".rich-slot[data-rich]")) loadRich();
       return;
     }
     if(e.target.closest("[data-celebrate-close]")){ hideCelebration(); return; }
