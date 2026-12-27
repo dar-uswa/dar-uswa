@@ -35,7 +35,7 @@
   });
   if("serviceWorker" in navigator){
     window.addEventListener("load",function(){
-      navigator.serviceWorker.register("sw.js?v=20261227b").catch(function(){});
+      navigator.serviceWorker.register("sw.js?v=20261227c").catch(function(){});
     });
   }
 </script>
@@ -343,8 +343,11 @@
   .field.wide{grid-column:1/-1}
   .fold-btn{display:flex;align-items:center;gap:10px;width:100%;min-height:52px;padding:12px 18px;
     border-radius:14px;border:1.5px solid var(--gold-bright);cursor:pointer;text-align:start;
-    background:linear-gradient(180deg,var(--gold-bright),var(--gold));color:var(--on-gold);
-    font-family:"Amiri",serif;font-size:1.25rem;font-weight:700}
+    background:var(--surface2);color:var(--ink);
+    font-family:"Amiri",serif;font-size:1.2rem;font-weight:700}
+  .fold-btn:hover{border-color:var(--gold-bright)}
+  .fold-wrap{margin:12px 0}
+  .fold-wrap .fold-body{padding:4px 6px 0}
   .fold-btn svg{width:22px;height:22px;flex:none}
   .fold-btn .chev{margin-inline-start:auto;transition:transform .25s}
   .fold-btn[aria-expanded="true"] .chev{transform:rotate(180deg)}
@@ -3219,6 +3222,12 @@
     else btn.textContent="تابعي كتابكِ الحالي";
   }
 
+  var FOLD_CHEV='<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
+  var FOLD_ICON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18"/><path d="M12 6c-1.5-1.6-4-2.5-7-2.5v13c3 0 5.5.9 7 2.5 1.5-1.6 4-2.5 7-2.5v-13c-3 0-5.5.9-7 2.5z"/></svg>';
+  function foldHTML(title,inner){
+    return '<div class="fold-wrap"><button type="button" class="fold-btn" data-fold="1" aria-expanded="false">'
+      +FOLD_ICON+esc(title)+FOLD_CHEV+'</button><div class="fold-body" hidden>'+inner+"</div></div>";
+  }
   function renderBooks(){
     var STATUS={
       done:{cls:"done",text:"كتاب مكتمل"},
@@ -3237,7 +3246,7 @@
         +'<span class="stage-status '+status.cls+'">'+(st==="locked"?ICONS.lock:(st==="done"?ICONS.check:""))+status.text+"</span></div>"
         +'<h3><button type="button" class="title-lessons-btn" data-goto-lessons="1" aria-label="الذهاب إلى قائمة '+esc(b.units)+'">'+esc(b.title)+"</button></h3>"
         +'<div class="author">تأليف: '+esc(b.author)+"</div>"
-        +'<p class="note">'+esc(b.blurb)+"</p>"
+        +foldHTML("عن الكتاب",'<p class="note">'+esc(b.blurb)+"</p>")
         +'<div class="counts">'+countsHTML(b)+"</div>"
         +'<div class="prog-row"><span class="pct">'+arNum(t.pct)+"٪</span>"
         +'<span class="bar"><i style="width:'+t.pct+'%"></i></span>'
@@ -3357,10 +3366,11 @@
       +'<div class="author">تأليف: '+esc(b.author)+"</div>"
       +'<div class="meta"><span class="tag">'+esc(b.theme)+'</span><span class="tag level">المستوى: '+esc(b.level)+"</span>"
       +'<button type="button" class="tag navy" data-goto-lessons="1">'+esc(b.units)+": "+arNum(b.lessons.length)+"</button></div>"
-      +'<p class="blurb">'+esc(b.blurb)+"</p>"
-      +(b.edition?'<p class="edition-note"><b>الطبعة المعتمدة:</b> '+esc(b.edition.text)
-        +' <a href="'+esc(b.edition.url)+'" target="_blank" rel="noopener">'+esc(b.edition.label)+"</a>"
-        +' · <a href="'+esc(b.edition.copyUrl)+'" target="_blank" rel="noopener">'+esc(b.edition.copyLabel)+"</a></p>":"")
+      +foldHTML(b.edition?"عن الكتاب والطبعة المعتمدة":"عن الكتاب",
+        '<p class="blurb">'+esc(b.blurb)+"</p>"
+        +(b.edition?'<p class="edition-note"><b>الطبعة المعتمدة:</b> '+esc(b.edition.text)
+          +' <a href="'+esc(b.edition.url)+'" target="_blank" rel="noopener">'+esc(b.edition.label)+"</a>"
+          +' · <a href="'+esc(b.edition.copyUrl)+'" target="_blank" rel="noopener">'+esc(b.edition.copyLabel)+"</a></p>":""))
       +'<div class="study-prog"><span class="pct">'+arNum(t.pct)+"٪</span>"
       +'<span class="bar"><i style="width:'+t.pct+'%"></i></span>'
       +'<span class="detail">نسبة إنجازكِ في هذا الكتاب: '+arNum(t.done)+" من "+arNum(t.total)+" خطوة</span></div>"
@@ -3420,14 +3430,8 @@
             linkBtn='<button type="button" class="rule-link-btn" data-rule-link="'+(f[2]-1)+'">'
               +"افتحي بطاقة القاعدة في المنظومة: البيت "+arNum(f[2])+" «"+esc(QAWAID[f[2]-1][1])+"»</button>";
           }
-          if(f[0]==="أقوال الفقهاء والخلاف"){
-            return '<div class="field wide"><button type="button" class="fold-btn" data-fold="1" aria-expanded="false">'
-              +'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18"/><path d="M12 6c-1.5-1.6-4-2.5-7-2.5v13c3 0 5.5.9 7 2.5 1.5-1.6 4-2.5 7-2.5v-13c-3 0-5.5.9-7 2.5z"/></svg>'
-              +esc(f[0])
-              +'<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>'
-              +'<div class="fold-body" hidden>'+(f[3]==="html"?f[1]:"<p>"+esc(f[1])+"</p>")+"</div></div>";
-          }
-          return '<div class="field"><h5>'+esc(f[0])+'</h5><p'+(pending?' class="pending"':"")+">"+esc(f[1])+"</p>"+linkBtn+"</div>";
+          var inner=(f[3]==="html"?f[1]:'<p'+(pending?' class="pending"':"")+">"+esc(f[1])+"</p>")+linkBtn;
+          return '<div class="field wide">'+foldHTML(f[0],inner)+"</div>";
         }).join("")+"</div>";
       }
       if(extra.fawaid&&extra.fawaid.length){
@@ -3458,16 +3462,17 @@
           +'<div class="rule-box"><h5>'+(li<10?"عنوان البيت من مقدمة المنظومة":"عنوان القاعدة")+'</h5>'
           +'<div class="rule-statement"><p class="stmt">'+esc(l[0])+"</p>"
           +(extra.verse?'<p class="bayt">'+esc(extra.verse)+"</p>":"")+"</div></div>"
-          +'<h5 class="rule-h">'+(li<10?"معنى البيت":"معنى القاعدة")+'</h5>'
-          +'<div class="rule-meaning"><p>'+esc(extra.rule.meaning)+"</p></div>"
+          +foldHTML(li<10?"معنى البيت":"معنى القاعدة",
+            '<div class="rule-meaning"><p>'+esc(extra.rule.meaning)+"</p></div>")
           +(extra.rule.examples&&extra.rule.examples.length
-            ?'<h5 class="rule-h">من أمثلة الشرح</h5><ul class="rule-list">'
-              +extra.rule.examples.map(function(e){ return "<li>"+esc(e)+"</li>"; }).join("")+"</ul>":"")
+            ?foldHTML("من أمثلة الشرح",'<ul class="rule-list">'
+              +extra.rule.examples.map(function(e){ return "<li>"+esc(e)+"</li>"; }).join("")+"</ul>"):"")
           +(extra.rule.points&&extra.rule.points.length
-            ?'<h5 class="rule-h">'+(li<10?"فوائد من الشرح":"فوائد ونقاط")+'</h5><ul class="rule-list">'
-              +extra.rule.points.map(function(e){ return "<li>"+esc(e)+"</li>"; }).join("")+"</ul>":"")
-          +(extra.page?'<p class="rule-page">موضع الشرح في النسخة المعتمدة (سلسلة متون معهد السنة، النسخة الثانية ١٤٤٣): الصفحات '+esc(extra.page)+'.</p>':"")
-          +'<p class="rule-source">النقاط والأمثلة والفوائد ملخصة من شرح السعدي نفسه في النسخة المعتمدة.</p>'
+            ?foldHTML(li<10?"فوائد من الشرح":"فوائد ونقاط",'<ul class="rule-list">'
+              +extra.rule.points.map(function(e){ return "<li>"+esc(e)+"</li>"; }).join("")+"</ul>"):"")
+          +foldHTML("موضع الشرح ومصدره",
+            (extra.page?'<p class="rule-page">موضع الشرح في النسخة المعتمدة (سلسلة متون معهد السنة، النسخة الثانية ١٤٤٣): الصفحات '+esc(extra.page)+'.</p>':"")
+            +'<p class="rule-source">النقاط والأمثلة والفوائد ملخصة من شرح السعدي نفسه في النسخة المعتمدة.</p>')
           +applied+foot+"</article>";
       } else {
       body=list
@@ -3480,7 +3485,8 @@
         +audio
         +(extra.verse?'<p class="verse">'+esc(extra.verse)+"</p>":"")
         +(extra.hadith?'<p class="hadith-text">'+esc(extra.hadith)+'</p>':"")
-        +l[2].map(function(pt){ return '<p class="para">'+esc(pt)+"</p>"; }).join("")
+        +foldHTML(b.id==="jami"?"خلاصة الحديث":"خلاصة "+b.unit,
+          l[2].map(function(pt){ return '<p class="para">'+esc(pt)+"</p>"; }).join(""))
         +bookPdfHTML(b,li,extra)+fields+applied+foot+"</article>";
       }
       if(lockedNow) body=list+lockedHTML(li+1);
@@ -3500,10 +3506,10 @@
             +(mastered?ICONS.check+"أتقنتِ هذه البطاقة":"أتقنتها")+"</button></article>";
         }).join("")+"</div>"
         +(shown<b.cards.length?'<div class="more-row"><button type="button" class="btn btn-ghost" data-more-cards="1">عرض المزيد من البطاقات ('+arNum(shown)+" من "+arNum(b.cards.length)+")</button></div>":"")
-        +'<div class="summary-box"><h4>ملخص مراجعة الكتاب</h4><ol>'
+        +'<div class="summary-box">'+foldHTML("ملخص مراجعة الكتاب","<ol>"
         +b.lessons.map(function(l,i){
           return '<li class="'+(p.lessons[i]?"done":"")+'">'+esc(l[0])+(p.lessons[i]?" — أُنجز":"")+"</li>";
-        }).join("")+"</ol></div>";
+        }).join("")+"</ol>")+"</div>";
     } else if(currentTab==="quiz"){
       var per=10, pages=Math.max(1,Math.ceil(b.quiz.length/per));
       if(quizPage>=pages) quizPage=pages-1;
